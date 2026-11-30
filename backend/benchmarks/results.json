@@ -1,0 +1,136 @@
+[
+  {
+    "scenario": "Healthy running, 2 h (false alarm check)",
+    "warning_s": null,
+    "action_s": null,
+    "trip_s": null,
+    "failure_s": null,
+    "first_rules": [],
+    "false_alarms": 0,
+    "lead_time_s": null,
+    "health_before_pct": 99.8,
+    "health_after_pct": 99.8,
+    "pipeline_ms_mean": 17.44,
+    "pipeline_ms_p95": 36.87,
+    "wall_s": 138.2
+  },
+  {
+    "scenario": "Main cooling fan switched off",
+    "warning_s": 231.0,
+    "action_s": 353.0,
+    "trip_s": 449.0,
+    "failure_s": null,
+    "first_rules": [
+      "oil_temp"
+    ],
+    "false_alarms": 1,
+    "trip_reason": "high discharge temperature",
+    "lead_time_s": 218.0,
+    "health_before_pct": 99.8,
+    "health_after_pct": 99.7,
+    "pipeline_ms_mean": 19.26,
+    "pipeline_ms_p95": 47.56,
+    "wall_s": 13.2
+  },
+  {
+    "scenario": "Oil cooler fouled (80 %)",
+    "warning_s": 876.0,
+    "action_s": null,
+    "trip_s": null,
+    "failure_s": null,
+    "first_rules": [
+      "oil_temp"
+    ],
+    "false_alarms": 6,
+    "lead_time_s": null,
+    "health_before_pct": 99.8,
+    "health_after_pct": 95.8,
+    "pipeline_ms_mean": 18.11,
+    "pipeline_ms_p95": 37.41,
+    "wall_s": 70.5
+  },
+  {
+    "scenario": "Oil level low (80 %)",
+    "warning_s": null,
+    "action_s": null,
+    "trip_s": null,
+    "failure_s": null,
+    "first_rules": [],
+    "false_alarms": 0,
+    "lead_time_s": null,
+    "health_before_pct": 99.8,
+    "health_after_pct": 99.7,
+    "pipeline_ms_mean": 48.64,
+    "pipeline_ms_p95": 170.17,
+    "wall_s": 188.3
+  },
+  {
+    "scenario": "Inlet filter clogged (90 %)",
+    "warning_s": 2.0,
+    "action_s": 2.0,
+    "trip_s": null,
+    "failure_s": null,
+    "first_rules": [
+      "inlet_dp"
+    ],
+    "false_alarms": 38,
+    "lead_time_s": null,
+    "health_before_pct": 99.8,
+    "health_after_pct": 98.2,
+    "pipeline_ms_mean": 25.53,
+    "pipeline_ms_p95": 70.11,
+    "wall_s": 52.2
+  },
+  {
+    "scenario": "Drive speed set to 2600 rpm",
+    "warning_s": 2.0,
+    "action_s": 2.0,
+    "trip_s": 224.0,
+    "failure_s": null,
+    "first_rules": [
+      "current"
+    ],
+    "false_alarms": 1,
+    "trip_reason": "motor overload relay",
+    "lead_time_s": 222.0,
+    "health_before_pct": 99.8,
+    "health_after_pct": 10.6,
+    "pipeline_ms_mean": 14.95,
+    "pipeline_ms_p95": 28.83,
+    "wall_s": 6.7
+  },
+  {
+    "scenario": "Supply voltage drops to 340 V",
+    "warning_s": 2.0,
+    "action_s": 2.0,
+    "trip_s": null,
+    "failure_s": null,
+    "first_rules": [
+      "voltage_dev"
+    ],
+    "false_alarms": 1,
+    "lead_time_s": null,
+    "health_before_pct": 99.8,
+    "health_after_pct": 70.5,
+    "pipeline_ms_mean": 37.37,
+    "pipeline_ms_p95": 118.7,
+    "wall_s": 30.3
+  },
+  {
+    "scenario": "Bearing wear growing 0.1 per hour",
+    "warning_s": 14690.0,
+    "action_s": 23150.0,
+    "trip_s": null,
+    "failure_s": 36000.0,
+    "first_rules": [
+      "kurtosis"
+    ],
+    "false_alarms": 3,
+    "lead_time_s": 21310.0,
+    "health_before_pct": 99.8,
+    "health_after_pct": 100.0,
+    "pipeline_ms_mean": 33.45,
+    "pipeline_ms_p95": 80.33,
+    "wall_s": 170.0
+  }
+]

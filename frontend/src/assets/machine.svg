@@ -1,0 +1,226 @@
+<svg id="svg" viewBox="0 0 1220 470" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gMotor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7C9BCB"/><stop offset=".3" stop-color="#43669E"/>
+    <stop offset=".75" stop-color="#24426F"/><stop offset="1" stop-color="#15294A"/></linearGradient>
+  <linearGradient id="gPipe" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F3F5F8"/><stop offset=".45" stop-color="#B7BEC8"/><stop offset="1" stop-color="#737C89"/></linearGradient>
+  <linearGradient id="gPipeV" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#737C89"/><stop offset=".5" stop-color="#EEF1F4"/><stop offset="1" stop-color="#737C89"/></linearGradient>
+  <linearGradient id="gVessel" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#6F7783"/><stop offset=".35" stop-color="#CDD3DA"/><stop offset=".5" stop-color="#EEF1F4"/>
+    <stop offset=".8" stop-color="#A3ABB6"/><stop offset="1" stop-color="#626A76"/></linearGradient>
+  <linearGradient id="gTank" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8E2A1E"/><stop offset=".35" stop-color="#D4553F"/><stop offset=".5" stop-color="#E9735C"/>
+    <stop offset=".8" stop-color="#B23F2D"/><stop offset="1" stop-color="#7A2318"/></linearGradient>
+  <linearGradient id="gCast" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E4E7EB"/><stop offset=".5" stop-color="#AEB5BF"/><stop offset="1" stop-color="#7C8591"/></linearGradient>
+  <linearGradient id="gCopper" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F0C489"/><stop offset=".5" stop-color="#C47F33"/><stop offset="1" stop-color="#8A5420"/></linearGradient>
+  <linearGradient id="gCopperV" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8A5420"/><stop offset=".5" stop-color="#F0C489"/><stop offset="1" stop-color="#8A5420"/></linearGradient>
+  <linearGradient id="gFilter" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2B2F36"/><stop offset=".45" stop-color="#5B626D"/><stop offset="1" stop-color="#22262C"/></linearGradient>
+  <linearGradient id="gPanel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E9ECF0"/><stop offset="1" stop-color="#B9C0C9"/></linearGradient>
+  <linearGradient id="gSkid" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5A616C"/><stop offset=".5" stop-color="#3A4049"/><stop offset="1" stop-color="#22262C"/></linearGradient>
+  <pattern id="pFins" width="5" height="10" patternUnits="userSpaceOnUse">
+    <rect width="5" height="10" fill="#2A2F36"/><rect width="1.6" height="10" fill="#7B838E"/></pattern>
+  <pattern id="pMesh" width="7" height="7" patternUnits="userSpaceOnUse">
+    <rect width="7" height="7" fill="#C9A227"/><circle cx="3.5" cy="3.5" r="2" fill="#4A3B10"/></pattern>
+  <radialGradient id="gHeat" cx=".5" cy=".5" r=".65">
+    <stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FF8A1F"/><stop offset="1" stop-color="#E0261B"/></radialGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  <pattern id="pShaft" width="14" height="20" patternUnits="userSpaceOnUse">
+    <rect width="14" height="20" fill="#C9CED6"/><path d="M0 20 L8 0 H14 L6 20 Z" fill="#7C8591"/></pattern>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1B1F2A" flood-opacity=".25"/></filter>
+  <style>
+    .lbl { font: 600 14px "Segoe UI", sans-serif; fill: #3F3D52; }
+    .tag rect { fill: #1F2433; } .tag text { font: 700 12.5px Consolas, monospace; fill: #7CF5C4; }
+    .bolt { fill: #4C535E; }
+    .po { fill:none; stroke:#545C68; stroke-width:15; stroke-linejoin:round; }
+    .pb { fill:none; stroke:#C3C9D1; stroke-width:10.5; stroke-linejoin:round; }
+    .ph { fill:none; stroke:#F1F3F6; stroke-width:2.5; stroke-linejoin:round; opacity:.8; }
+    .oo { fill:none; stroke:#6B3F12; stroke-width:10; stroke-linejoin:round; }
+    .ob { fill:none; stroke:#C98236; stroke-width:6.5; stroke-linejoin:round; }
+    .fl { fill:#4C535E; }
+    .panel-t { font: 700 9px "Segoe UI", sans-serif; fill:#3F3D52; }
+  </style>
+</defs>
+<!-- floor and skid -->
+<rect x="0" y="430" width="1220" height="40" fill="#ECEAF2"/>
+<ellipse cx="600" cy="432" rx="590" ry="8" fill="#000" opacity=".08"/>
+<rect x="28" y="400" width="1144" height="26" rx="3" fill="url(#gSkid)"/>
+<rect x="28" y="400" width="1144" height="5" fill="#6C7480"/>
+<g fill="#30353D"><rect x="40" y="426" width="40" height="6"/><rect x="560" y="426" width="40" height="6"/><rect x="1120" y="426" width="40" height="6"/></g>
+<!-- control panel, wall mounted, cable to the motor terminal box -->
+<path id="cable-glow" d="M150 178 C150 205 190 200 196 224" stroke="#FACC15" stroke-width="14" fill="none" filter="url(#glow)" opacity="0"/>
+<path id="cable" d="M150 178 C150 205 190 200 196 224" stroke="#2B2F36" stroke-width="5" fill="none"/>
+<g filter="url(#shadow)">
+  <rect x="60" y="34" width="180" height="146" rx="6" fill="url(#gPanel)" stroke="#8A929D" stroke-width="2"/>
+  <rect x="74" y="48" width="104" height="62" rx="4" fill="#0F1A2B" stroke="#4B5563" stroke-width="2"/>
+  <text id="panel-mode" x="126" y="72" font-family="Consolas,monospace" font-size="12" font-weight="700" fill="#7CF5C4" text-anchor="middle">LOADED</text>
+  <text id="panel-press" x="126" y="96" font-family="Consolas,monospace" font-size="17" font-weight="700" fill="#E6F0FF" text-anchor="middle">7.0 bar</text>
+  <circle id="lamp-run" cx="196" cy="56" r="7" fill="#1F7A3A"/><circle id="lamp-warn" cx="196" cy="78" r="7" fill="#7A5A10"/>
+  <circle id="lamp-trip" cx="196" cy="100" r="7" fill="#6B1A1A"/>
+  <text class="panel-t" x="222" y="60" text-anchor="middle">RUN</text>
+  <text class="panel-t" x="222" y="82" text-anchor="middle">WARN</text>
+  <text class="panel-t" x="222" y="104" text-anchor="middle">TRIP</text>
+  <rect x="74" y="120" width="104" height="44" rx="4" fill="#D5DAE0"/>
+  <circle cx="100" cy="142" r="12" fill="#1F7A3A" stroke="#14532D" stroke-width="2"/>
+  <circle cx="132" cy="142" r="12" fill="#3B4250" stroke="#1F2433" stroke-width="2"/>
+  <circle cx="207" cy="146" r="17" fill="#FACC15" stroke="#A16207" stroke-width="2"/>
+  <circle cx="207" cy="146" r="11" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+</g>
+<text class="lbl" x="150" y="24" text-anchor="middle">Control panel</text>
+<!-- electric motor: TEFC, finned frame, fan cowl at the non-drive end -->
+<g id="g-motor" filter="url(#shadow)">
+  <path d="M96 370 L84 400 H140 L132 370 Z M268 370 L260 400 H316 L304 370 Z" fill="#1E3557"/>
+  <path d="M40 262 Q34 310 40 358 L74 366 V254 Z" fill="#2E4C7C" stroke="#15294A" stroke-width="2"/>
+  <g stroke="#15294A" stroke-width="2.5"><path d="M46 272 V348 M54 268 V352 M62 264 V356"/></g>
+  <rect x="72" y="250" width="240" height="120" rx="14" fill="url(#gMotor)"/>
+  <g stroke="#14284A" stroke-width="2.2" opacity=".85">
+    <path d="M92 260 H296 M92 270 H296 M92 280 H296 M92 290 H296 M92 300 H296 M92 310 H296
+             M92 320 H296 M92 330 H296 M92 340 H296 M92 350 H296 M92 360 H296"/></g>
+  <g stroke="#8FB0E0" stroke-width="1" opacity=".5">
+    <path d="M92 258 H296 M92 268 H296 M92 278 H296 M92 288 H296"/></g>
+  <rect id="motor-heat" x="72" y="250" width="240" height="120" rx="14" fill="url(#gHeat)" opacity="0"/>
+  <rect x="300" y="244" width="22" height="132" rx="5" fill="#223E68" stroke="#15294A" stroke-width="2"/>
+  <rect id="tbox" x="166" y="222" width="70" height="30" rx="4" fill="#2E4C7C" stroke="#15294A" stroke-width="2"/>
+  <rect x="190" y="214" width="14" height="10" rx="2" fill="#2B2F36"/>
+  <rect x="120" y="318" width="44" height="26" rx="2" fill="#D9DDE3" stroke="#8A929D"/>
+  <path d="M126 326 H158 M126 332 H150 M126 338 H154" stroke="#6B7280" stroke-width="1.5"/>
+</g>
+<text class="lbl" x="186" y="456" text-anchor="middle">Electric motor 37 kW</text>
+<g class="tag" transform="translate(240 200)"><rect width="150" height="22" rx="4"/><text id="t-motor" x="75" y="15" text-anchor="middle">0 A  0 °C</text></g>
+<!-- coupling guard (perforated) with the shaft running inside -->
+<rect x="322" y="282" width="78" height="56" rx="4" fill="url(#pMesh)" stroke="#8A6D10" stroke-width="2"/>
+<rect id="shaft" x="322" y="300" width="78" height="20" fill="url(#pShaft)" opacity=".92"/>
+<rect x="322" y="282" width="78" height="56" rx="4" fill="url(#pMesh)" opacity=".35"/>
+<!-- screw airend: cast housing with rotor bores, bearing cover and feet -->
+<g id="g-airend" filter="url(#shadow)">
+  <path d="M420 380 L410 400 H470 L462 380 Z M520 380 L512 400 H570 L560 380 Z" fill="#6B737F"/>
+  <path d="M398 268 Q398 250 420 250 H548 Q572 250 572 274 V356 Q572 380 548 380 H420 Q398 380 398 362 Z"
+        fill="url(#gCast)" stroke="#6B737F" stroke-width="2"/>
+  <path id="airend-heat" d="M398 268 Q398 250 420 250 H548 Q572 250 572 274 V356 Q572 380 548 380 H420 Q398 380 398 362 Z" fill="url(#gHeat)" opacity="0"/>
+  <ellipse cx="452" cy="315" rx="36" ry="46" fill="none" stroke="#8C949F" stroke-width="2"/>
+  <ellipse cx="520" cy="322" rx="30" ry="40" fill="none" stroke="#8C949F" stroke-width="2"/>
+  <g stroke="#9AA2AD" stroke-width="1.5" opacity=".9">
+    <path d="M430 285 L474 300 M428 305 L476 320 M430 325 L474 340 M434 345 L470 356"/>
+    <path d="M500 292 L540 306 M496 312 L544 326 M500 332 L540 346"/></g>
+  <rect id="brg-cover" x="566" y="276" width="14" height="80" rx="4" fill="#9AA3AE" stroke="#6B737F"/>
+  <g class="bolt"><circle cx="408" cy="262" r="3"/><circle cx="562" cy="262" r="3"/><circle cx="408" cy="370" r="3"/><circle cx="562" cy="370" r="3"/></g>
+  <!-- inlet valve and air filter on top -->
+  <rect x="424" y="222" width="76" height="30" rx="4" fill="#9AA3AE" stroke="#6B737F" stroke-width="2"/>
+  <rect x="452" y="210" width="20" height="14" fill="#7C8591"/>
+  <rect id="filter" x="410" y="124" width="104" height="88" rx="10" fill="url(#gFilter)"/>
+  <rect x="404" y="116" width="116" height="14" rx="5" fill="#3B4250"/>
+  <g stroke="#1B1E23" stroke-width="2"><path d="M424 140 V200 M440 140 V200 M456 140 V200 M472 140 V200 M488 140 V200 M504 140 V200"/></g>
+  <rect x="440" y="102" width="44" height="14" rx="4" fill="#2B2F36"/>
+</g>
+<g id="air1"><path class="flow" d="M352 146 H398 M352 168 H398 M352 190 H398" stroke="#0E7490" stroke-width="3.5" fill="none"/><path d="M398 140 L408 146 L398 152 Z M398 162 L408 168 L398 174 Z M398 184 L408 190 L398 196 Z" fill="#0E7490"/></g>
+<text class="lbl" x="376" y="137" text-anchor="middle" font-size="12">air in</text>
+<text class="lbl" x="490" y="456" text-anchor="middle">Screw airend</text>
+<text class="lbl" x="462" y="92" text-anchor="middle">Air filter</text>
+<g class="tag" transform="translate(300 100)"><rect width="96" height="22" rx="4"/><text id="t-filter" x="48" y="15" text-anchor="middle">ΔP 15 mbar</text></g>
+<g class="tag" transform="translate(437 354)"><rect width="96" height="22" rx="4"/><text id="t-dis" x="48" y="15" text-anchor="middle">Disch 80 °C</text></g>
+<!-- discharge pipe airend to separator -->
+<path class="po" d="M540 252 V196 H622"/><path class="pb" d="M540 252 V196 H622"/><path class="ph" d="M540 252 V196 H622"/>
+<path id="air2" class="flow" d="M540 250 V194 H620" stroke="#0E7490" stroke-width="4" fill="none"/>
+<rect class="fl" x="530" y="244" width="20" height="7" rx="1"/><rect class="fl" x="612" y="186" width="7" height="20" rx="1"/>
+<!-- oil separator vessel with domed heads, sight glass and minimum pressure valve -->
+<g filter="url(#shadow)">
+  <path d="M632 368 L626 400 H648 L646 368 Z M704 368 L702 400 H724 L718 368 Z" fill="#5A616C"/>
+  <path d="M620 150 Q620 118 675 116 Q730 118 730 150 V352 Q730 384 675 386 Q620 384 620 352 Z"
+        fill="url(#gVessel)" stroke="#5E6672" stroke-width="2"/>
+  <path id="sep-heat" d="M620 150 Q620 118 675 116 Q730 118 730 150 V352 Q730 384 675 386 Q620 384 620 352 Z" fill="url(#gHeat)" opacity="0"/>
+  <path d="M620 160 H730 M620 342 H730" stroke="#6E7682" stroke-width="2"/>
+  <rect x="704" y="282" width="16" height="62" rx="4" fill="#F8FAFC" stroke="#4C535E" stroke-width="2"/>
+  <rect id="oil-level" x="707" y="300" width="10" height="41" rx="2" fill="#D49A1F"/>
+  <rect x="660" y="96" width="30" height="22" rx="3" fill="#9AA3AE" stroke="#5E6672" stroke-width="2"/>
+  <rect x="666" y="84" width="18" height="14" fill="#5E6672"/>
+  <circle cx="712" cy="114" r="7" fill="#C9A227" stroke="#8A6D10" stroke-width="2"/>
+</g>
+<text class="lbl" x="675" y="456" text-anchor="middle">Oil separator</text>
+<g class="tag" transform="translate(627 236)"><rect width="96" height="22" rx="4"/><text id="t-oil" x="48" y="15" text-anchor="middle">Oil 70 °C</text></g>
+<!-- air from the minimum pressure valve to the aftercooler -->
+<path class="po" d="M675 86 V64 H792"/><path class="pb" d="M675 86 V64 H792"/><path class="ph" d="M675 86 V64 H792"/>
+<rect class="fl" x="666" y="82" width="18" height="6" rx="1"/><rect class="fl" x="785" y="55" width="7" height="18" rx="1"/>
+<!-- oil circuit: separator to thermostat, through the cooler and back to the airend -->
+<path class="oo" d="M730 320 H792"/><path class="ob" d="M730 320 H792"/><path class="oo" d="M895 338 V394 H602 V328 H582"/><path class="ob" d="M895 338 V394 H602 V328 H582"/>
+<!-- oil injection fitting on the airend bearing housing -->
+<rect x="578" y="320" width="10" height="16" rx="2" fill="#8A5420" stroke="#5B3510" stroke-width="1.5"/><rect x="574" y="317" width="6" height="22" rx="1" class="fl"/>
+<path id="oil" class="flow" d="M730 320 H792 M895 338 V394 H602 V328 H582" stroke="#FDE68A" stroke-width="2.5" fill="none"/>
+<!-- thermostatic valve on the hot oil line -->
+<g transform="translate(762 320)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#B08A3E" stroke="#6B4E16" stroke-width="2"/>
+  <circle r="5" fill="#6B4E16"/><rect x="-3" y="-24" width="6" height="11" fill="#6B4E16"/></g>
+<text class="lbl" x="762" y="352" text-anchor="middle" font-size="12">thermostat</text>
+<!-- auxiliary oil pump on the cool oil return line -->
+<g transform="translate(830 394)"><rect x="-56" y="-12" width="40" height="24" rx="5" fill="#3B4250" stroke="#1F2433" stroke-width="2"/>
+  <path d="M-48 -12 V12 M-40 -12 V12 M-32 -12 V12" stroke="#1F2433" stroke-width="1.5"/>
+  <circle id="aux-pump" r="13" fill="#6B7280" stroke="#2B2F36" stroke-width="2.5"/></g>
+<text class="lbl" x="808" y="374" text-anchor="middle" font-size="12">aux oil pump</text>
+<!-- combined oil cooler and aftercooler: radiator cores, main fan and booster fan -->
+<g filter="url(#shadow)">
+  <rect x="790" y="50" width="230" height="290" rx="6" fill="#A9B1BC" stroke="#5E6672" stroke-width="2"/>
+  <rect x="800" y="60" width="210" height="54" fill="url(#pFins)"/>
+  <rect x="800" y="122" width="210" height="208" fill="url(#pFins)"/>
+  <rect id="dirt" x="800" y="60" width="210" height="270" fill="#8B6B3D" opacity="0"/>
+  <rect x="790" y="114" width="230" height="8" fill="#7C8591"/>
+  <!-- main fan behind its guard -->
+  <circle cx="866" cy="226" r="74" fill="#1B1F26" stroke="#4C535E" stroke-width="5"/>
+  <g transform="translate(866 226) scale(0.88)"><g id="fan-main" class="spin">
+    <circle r="78" fill="none"/>
+    <g fill="#5E8FC4" stroke="#2F5C8F" stroke-width="1.5">
+      <path id="blade" d="M0 -10 C16 -26 30 -56 16 -76 C4 -72 -10 -42 0 -10 Z"/>
+      <use href="#blade" transform="rotate(72)"/><use href="#blade" transform="rotate(144)"/>
+      <use href="#blade" transform="rotate(216)"/><use href="#blade" transform="rotate(288)"/></g>
+    <circle r="13" fill="#9AA3AE" stroke="#4C535E" stroke-width="2"/></g></g>
+  <g fill="none" stroke="#C0C6CE" stroke-width="1.6" opacity=".9">
+    <circle cx="866" cy="226" r="24"/><circle cx="866" cy="226" r="42"/><circle cx="866" cy="226" r="60"/>
+    <path d="M866 154 V298 M794 226 H938 M815 175 L917 277 M917 175 L815 277"/></g>
+  <!-- booster fan, a second fan the agents can switch on for extra cooling -->
+  <circle cx="980" cy="250" r="38" fill="#1B1F26" stroke="#C2410C" stroke-width="4"/>
+  <g transform="translate(980 250) scale(0.9)"><g id="fan-boost" class="spin">
+    <circle r="38" fill="none"/>
+    <g fill="#F08A4B" stroke="#9A3412" stroke-width="1.2">
+      <path id="bladeB" d="M0 -6 C9 -14 16 -28 8 -37 C1 -35 -6 -21 0 -6 Z"/>
+      <use href="#bladeB" transform="rotate(90)"/><use href="#bladeB" transform="rotate(180)"/><use href="#bladeB" transform="rotate(270)"/></g>
+    <circle r="7" fill="#9AA3AE" stroke="#4C535E" stroke-width="2"/></g></g>
+  <g fill="none" stroke="#E5B497" stroke-width="1.3"><circle cx="980" cy="250" r="18"/><circle cx="980" cy="250" r="29"/>
+    <path d="M980 214 V286 M944 250 H1016"/></g>
+</g>
+<text class="lbl" x="905" y="80" text-anchor="middle" font-size="12" style="fill:#E5E7EB">AFTERCOOLER</text>
+<text class="lbl" x="980" y="306" text-anchor="middle" font-size="12" style="fill:#FDBA8C">BOOSTER</text>
+<text class="lbl" x="905" y="456" text-anchor="middle">Oil and air cooler</text>
+<g class="tag" transform="translate(845 22)"><rect width="120" height="22" rx="4"/><text id="t-cool" x="60" y="15" text-anchor="middle">Cooling 0 kW</text></g>
+<!-- vertical air receiver with gauge, safety valve, drain and outlet -->
+<path id="tank-glow" d="M1060 184 Q1060 146 1110 144 Q1160 146 1160 184 V340 Q1160 378 1110 380 Q1060 378 1060 340 Z" fill="none" stroke="#FFB020" stroke-width="16" filter="url(#glow)" opacity="0"/>
+<path id="sep-glow" d="M620 150 Q620 118 675 116 Q730 118 730 150 V352 Q730 384 675 386 Q620 384 620 352 Z" fill="none" stroke="#FFB020" stroke-width="14" filter="url(#glow)" opacity="0"/>
+<g filter="url(#shadow)">
+  <path d="M1072 370 L1066 400 H1088 L1086 370 Z M1134 370 L1132 400 H1154 L1148 370 Z" fill="#5A616C"/>
+  <path d="M1060 184 Q1060 146 1110 144 Q1160 146 1160 184 V340 Q1160 378 1110 380 Q1060 378 1060 340 Z"
+        fill="url(#gTank)" stroke="#6B1D14" stroke-width="2"/>
+  <path id="tank-heat" d="M1060 184 Q1060 146 1110 144 Q1160 146 1160 184 V340 Q1160 378 1110 380 Q1060 378 1060 340 Z" fill="#FFE08A" opacity="0"/>
+  <path d="M1060 192 H1160 M1060 332 H1160" stroke="#7A2318" stroke-width="2"/>
+  <rect x="1138" y="140" width="12" height="20" rx="2" fill="#C9A227" stroke="#8A6D10" stroke-width="2"/>
+  <rect x="1134" y="134" width="20" height="7" rx="2" fill="#8A6D10"/>
+  <rect x="1104" y="380" width="12" height="14" fill="#4C535E"/>
+  <circle cx="1110" cy="236" r="30" fill="#F8FAFC" stroke="#3B4250" stroke-width="4"/>
+  <path d="M1088 252 A26 26 0 1 1 1132 252" fill="none" stroke="#CBD5E1" stroke-width="5"/>
+  <path d="M1124 214 A26 26 0 0 1 1132 252" fill="none" stroke="#DC2626" stroke-width="5"/>
+  <line id="needle" x1="1110" y1="236" x2="1110" y2="214" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="1110" cy="236" r="4" fill="#111827"/>
+</g>
+<path class="po" d="M1018 88 H1110 V146"/><path class="pb" d="M1018 88 H1110 V146"/><path class="ph" d="M1018 88 H1110 V146"/>
+<rect class="fl" x="1018" y="79" width="7" height="18" rx="1"/><rect class="fl" x="1101" y="140" width="18" height="7" rx="1"/>
+<path id="air3" class="flow" d="M675 86 V64 H792 M1018 88 H1110 V146" stroke="#0E7490" stroke-width="3.5" fill="none"/>
+<path class="po" d="M1158 318 H1218"/><path class="pb" d="M1158 318 H1218"/><path class="ph" d="M1158 318 H1218"/>
+<rect class="fl" x="1158" y="309" width="7" height="18" rx="1"/>
+<path id="air4" class="flow" d="M1160 318 H1214" stroke="#0E7490" stroke-width="3.5" fill="none"/>
+<text class="lbl" x="1190" y="300" text-anchor="middle" font-size="12">to plant</text>
+<text class="lbl" x="1110" y="456" text-anchor="middle">Air receiver 500 L</text>
+<g class="tag" transform="translate(1062 282)"><rect width="96" height="24" rx="4"/><text id="t-press" x="48" y="17" text-anchor="middle" style="font-size:14px">7.00 bar</text></g>
+</svg>

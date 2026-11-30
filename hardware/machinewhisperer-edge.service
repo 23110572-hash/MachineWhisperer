@@ -1,0 +1,15 @@
+[Unit]
+Description=MachineWhisperer edge agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/MachineWhisperer/hardware
+ExecStart=/home/pi/MachineWhisperer/hardware/.venv/bin/python edge_agent.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
