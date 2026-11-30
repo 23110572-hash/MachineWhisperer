@@ -1,7 +1,5 @@
-// Address of the FastAPI backend. On Vercel set VITE_API_URL to the Render URL.
-// Locally it falls back to port 8000 on the same host.
-const configured = (import.meta.env.VITE_API_URL as string | undefined)?.trim()
-export const API_BASE = (configured || `${window.location.protocol}//${window.location.hostname || 'localhost'}:8000`).replace(/\/+$/, '')
+// Address of the FastAPI backend on Render, set as VITE_API_URL in Vercel (read at build time).
+export const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) || '').trim().replace(/\/+$/, '')
 export const WS_URL = `${API_BASE.replace(/^http/, 'ws')}/ws`
 
 async function parse(r: Response) {

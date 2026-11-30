@@ -12,6 +12,14 @@ costs money.
 Built for **BUILD 2036**, the hackathon of the 11th TiE Global Summit, Track 4: Manufacturing Renaissance
 (predictive maintenance).
 
+| | |
+|---|---|
+| **Live web app** | https://frontend-murex-eight-93.vercel.app |
+| **Backend API** | https://machinewhisperer-w74b.onrender.com ([API docs](https://machinewhisperer-w74b.onrender.com/docs)) |
+
+The backend runs on Render's free plan and sleeps when idle. The first visit can take up to a minute while it wakes
+up; the web app shows a notice while it connects.
+
 ---
 
 ## Contents
@@ -22,9 +30,9 @@ Built for **BUILD 2036**, the hackathon of the 11th TiE Global Summit, Track 4: 
 - [How it works](#how-it-works)
 - [Repository layout](#repository-layout)
 - [Tech stack](#tech-stack)
-- [Run it locally](#run-it-locally)
+- [Deployment: Neon, Render and Vercel](#deployment-neon-render-and-vercel)
 - [Configuration](#configuration)
-- [Deploy: Neon, Render and Vercel](#deploy-neon-render-and-vercel)
+- [Development](#development)
 - [Raspberry Pi edge node](#raspberry-pi-edge-node)
 - [API](#api)
 - [Benchmarks](#benchmarks)
@@ -134,7 +142,7 @@ backend/
   app/
     main.py            FastAPI app, live loop, WebSocket, REST API
     config.py          settings from environment variables
-    db.py              SQLAlchemy models; Neon PostgreSQL or SQLite
+    db.py              SQLAlchemy models in Neon PostgreSQL
     sensors.py         sensor source: simulator or Raspberry Pi edge node
     edge/              detection, LSTM RUL, sensor boundary (shared with the Pi)
     twin/              compressor physics engine and its API
@@ -146,6 +154,7 @@ backend/
   model/               trained LSTM and scaler
   benchmarks/          scripted detection benchmarks and results
 frontend/
+  api/send-email.js    Vercel function that sends email alerts through Gmail
   src/pages/           Simulation, Dashboard, Cases, Assistant, Messages, Settings
   src/components/      sidebar, charts, case card, chat panel
   src/live.tsx         one WebSocket shared by every page
@@ -162,59 +171,43 @@ render.yaml            Render blueprint for the backend
 | Layer | Technologies |
 |---|---|
 | Edge hardware | Raspberry Pi 5, ADXL345 accelerometer, PT100 probes with MAX31865, 4–20 mA pressure transmitter with ADS1115, 3-phase Modbus RTU energy meter, Hall or optical speed sensor, relay board |
-| Edge software | Python 3.12, NumPy, scikit-learn, smbus2, spidev, pymodbus, gpiozero, SQLite, systemd |
+| Edge software | Python 3.12, NumPy, scikit-learn, smbus2, spidev, pymodbus, gpiozero, SQLite offline buffer on the Pi, systemd |
 | AI and ML | Stacked LSTM in pure NumPy, MinMax scaler, ISO 20816 and ISO 281 physics, rule fusion |
 | Agents and LLM | LangGraph with human-in-the-loop interrupts, Groq API (`openai/gpt-oss-120b`), Web Speech API |
 | Backend | FastAPI, Uvicorn, WebSocket, Pydantic, SQLAlchemy, httpx |
-| Database | Neon serverless PostgreSQL, SQLite for local runs |
+| Database | Neon serverless PostgreSQL |
 | Frontend | React 18, TypeScript, Vite, React Router, Recharts, lucide-react |
 | Deployment | Render (API), Vercel (web app), Neon (database) |
-| Integrations | Tavily search for spare parts, SMTP email, Twilio or Fast2SMS |
+| Integrations | Tavily search for spare parts, Gmail through a Vercel function (Nodemailer), Twilio or Fast2SMS |
 
-## Run it locally
+## Deployment: Neon, Render and Vercel
 
-Requirements: Python 3.12 and Node.js 20 or newer.
+| Part | Service | Settings |
+|---|---|---|
+| Database | Neon PostgreSQL | Copy the connection string (`postgresql://...?sslmode=require`). Tables are created on the backend's first start, or with `python create_tables.py`. |
+| Backend | Render Web Service | Root directory `backend`, build `pip install -r requirements.txt`, start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/health`, `PYTHON_VERSION=3.12.10`. `render.yaml` describes the same service as a Blueprint. |
+| Web app | Vercel | Root directory `frontend` (Vite is detected), environment variable `VITE_API_URL` = the Render URL. `frontend/vercel.json` sends every route except `/api` to the single-page app. |
+| Email | Vercel function | Render's free plan blocks outgoing SMTP, so `frontend/api/send-email.js` sends each alert through Gmail. Set `SMTP_USER`, `SMTP_PASSWORD` (a Gmail app password) and `EMAIL_RELAY_SECRET` on Vercel. |
 
-**Backend**
-
-```bash
-cd backend
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # Linux / macOS
-pip install -r requirements.txt
-python run.py                   # http://127.0.0.1:8000
-```
-
-With no `DATABASE_URL` the backend uses a SQLite file in `backend/data/`. With no `GROQ_API_KEY` the agents and the
-assistant use their offline knowledge base.
-
-**Frontend**
-
-```bash
-cd frontend
-npm install
-npm run dev                     # http://localhost:5173
-```
-
-Open the Simulation page and change a machine input, for example raise the vibration or switch the main cooling fan
-off. Within seconds the alert level changes, a case opens and the agents start working on it.
+`VITE_API_URL` is read when Vercel builds the app, so redeploy the frontend after changing it. `CORS_ORIGINS` on
+Render must be the exact Vercel address, without a path or a trailing slash.
 
 ## Configuration
 
-The backend reads environment variables, from `backend/.env` locally or from the Render dashboard in the cloud.
-Every variable is optional.
+The backend reads its settings from environment variables in the Render dashboard. `DATABASE_URL` and
+`CORS_ORIGINS` are required; everything else is optional. Without `GROQ_API_KEY` the agents and the assistant use
+their built-in knowledge base.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SENSOR_SOURCE` | `simulator` | `simulator` runs the digital twin in the backend. `edge` accepts data from a Raspberry Pi. |
-| `EDGE_DEVICE_TOKEN` | empty | Shared secret the Pi sends as `Authorization: Bearer <token>`. |
-| `DATABASE_URL` | empty | Neon connection string. Empty means SQLite. |
+| `DATABASE_URL` | required | Neon connection string. |
+| `CORS_ORIGINS` | required | Comma-separated web app addresses, for example the Vercel URL. |
+| `DASHBOARD_URL` | empty | Web app address put into emails and SMS. |
 | `GROQ_API_KEY` | empty | Groq key for explanations, plans and chat. |
 | `GROQ_MODEL` | `openai/gpt-oss-120b` | Any Groq chat model, for example `openai/gpt-oss-20b`. |
-| `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated frontend origins, for example the Vercel URL. |
-| `CORS_ORIGIN_REGEX` | empty | Optional pattern for extra origins, for example `https://.*\.vercel\.app`. |
-| `DASHBOARD_URL` | `http://localhost:5173` | Link put into emails and SMS. |
+| `SENSOR_SOURCE` | `simulator` | `simulator` runs the digital twin in the backend. `edge` accepts data from a Raspberry Pi. |
+| `EDGE_DEVICE_TOKEN` | empty | Shared secret the Pi sends as `Authorization: Bearer <token>`. |
+| `CORS_ORIGIN_REGEX` | empty | Optional pattern for extra origins, for example `https://.*\.vercel\.app` for preview builds. |
 | `TIMEZONE` | `Asia/Kolkata` | Factory time zone for working hours and RUL dates. |
 | `MACHINE_ID`, `MACHINE_NAME`, `MACHINE_LOCATION` | `AC-01`, `Industrial Air Compressor` | Machine identity. |
 | `OWNER_NAME`, `OWNER_EMAIL`, `OWNER_PHONE`, `OWNER_LANGUAGE` | `Owner`, `en` | Who receives alerts and in which language (`en`, `hi`, `kn`). |
@@ -224,37 +217,32 @@ Every variable is optional.
 | `VERIFY_SECONDS` | `90` | How long a self-fix is watched before it is judged. |
 | `TECHNICIAN_REPLY_TIMEOUT_MINUTES` | `30` | Wait before the next technician is asked. |
 | `TAVILY_API_KEY` | empty | Spare part search on Indian seller sites. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | Gmail SMTP | Email. Gmail needs an app password. |
+| `EMAIL_RELAY_URL` | empty | Address of the Vercel email function, for example `https://<your-app>.vercel.app/api/send-email`. |
+| `EMAIL_RELAY_SECRET` | empty | Shared secret, the same value as `EMAIL_RELAY_SECRET` on Vercel. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | Gmail SMTP | Direct SMTP, used only where outgoing SMTP is allowed and no relay is set. |
 | `SMS_PROVIDER` | `none` | `twilio` or `fast2sms`, with `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` or `FAST2SMS_API_KEY`. |
 
-The frontend needs one variable, `VITE_API_URL`, the address of the backend. Locally it can stay empty; the app then
-calls port 8000 on the same host.
+The web app needs one variable, `VITE_API_URL`, the address of the backend.
 
-## Deploy: Neon, Render and Vercel
+## Development
 
-**1. Database (Neon).** Create a project at [neon.tech](https://neon.tech) and copy the connection string
-(`postgresql://...?sslmode=require`). The tables are created on the first start.
+The same variables work in a `.env` file next to the code (`backend/.env`, `frontend/.env`), which is never
+committed.
 
-**2. Backend (Render).** In Render choose **New > Blueprint** and select this repository. `render.yaml` creates the
-web service from `backend/` with the build and start commands and a `/health` check. Fill in the secret variables
-when asked: `DATABASE_URL`, `GROQ_API_KEY`, `CORS_ORIGINS` (the Vercel URL from step 3) and `DASHBOARD_URL`.
-Or create a Web Service by hand:
+```bash
+# backend (Python 3.12)
+cd backend
+python -m venv .venv && .venv/bin/pip install -r requirements.txt     # Windows: .venv\Scripts\pip
+.venv/bin/uvicorn app.main:app --reload
 
-| Setting | Value |
-|---|---|
-| Root directory | `backend` |
-| Build command | `pip install -r requirements.txt` |
-| Start command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
-| Environment | `PYTHON_VERSION=3.12.10` plus the variables above |
+# web app (Node.js 20+)
+cd frontend
+npm install
+npm run dev
+```
 
-**3. Frontend (Vercel).** Import the repository, set **Root Directory** to `frontend` (Vercel detects Vite) and add
-`VITE_API_URL` with the Render URL, for example `https://machinewhisperer-api.onrender.com`. `frontend/vercel.json`
-sends every route to the single-page app.
-
-**4.** Put the Vercel URL into `CORS_ORIGINS` and `DASHBOARD_URL` on Render and redeploy the backend.
-
-A free Render service sleeps when idle. The first visit can take up to a minute while it wakes up; the web app
-shows a notice while it connects.
+On the Simulation page, change a machine input, for example raise the vibration or switch the main cooling fan off.
+Within seconds the alert level changes, a case opens and the agents start working on it.
 
 ## Raspberry Pi edge node
 

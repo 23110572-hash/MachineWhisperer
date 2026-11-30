@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { WS_URL, getJSON, isNum } from './api'
+import { API_BASE, WS_URL, getJSON, isNum } from './api'
 
 const round = (v: any) => (isNum(v) ? Math.round(v) : null)
 const keep = (v: any) => (isNum(v) ? v : null)
@@ -52,6 +52,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     const poll = window.setInterval(refresh, 5000)
 
     const connect = () => {
+      if (!API_BASE) return          // VITE_API_URL missing: the banner explains it
       ws = new WebSocket(WS_URL)
       ws.onopen = () => { setConnected(true); setEverConnected(true); loadStatus(); refresh() }
       ws.onclose = () => { setConnected(false); if (!stop) retry = window.setTimeout(connect, 2500) }

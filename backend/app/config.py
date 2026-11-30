@@ -44,15 +44,13 @@ class Settings:
     edge_device_token: str = _s("EDGE_DEVICE_TOKEN")
     edge_offline_seconds: int = _i("EDGE_OFFLINE_SECONDS", 15)
 
-    # ---- web
-    port: int = _i("PORT", 8000)
-    cors_origins: list = field(default_factory=lambda: _list("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"))
+    # ---- web: the address of the web app (Vercel), used for CORS and for links in messages
+    cors_origins: list = field(default_factory=lambda: _list("CORS_ORIGINS", ""))
     cors_origin_regex: str = _s("CORS_ORIGIN_REGEX")      # optional, for example https://.*\.vercel\.app
-    dashboard_url: str = _s("DASHBOARD_URL", "http://localhost:5173")
+    dashboard_url: str = _s("DASHBOARD_URL")
 
-    # ---- database: Neon PostgreSQL in the cloud, SQLite file when DATABASE_URL is empty
+    # ---- database: Neon PostgreSQL
     database_url: str = _s("DATABASE_URL")
-    data_dir: Path = (BACKEND_DIR / _s("DATA_DIR", "./data")).resolve()
     trend_keep_hours: int = _i("TREND_KEEP_HOURS", 48)
 
     # ---- owner, consent and the actions the agent may take on its own
@@ -77,6 +75,10 @@ class Settings:
     tavily_api_key: str = _s("TAVILY_API_KEY")
 
     # ---- email
+    # Render's free plan blocks outgoing SMTP, so email goes through the Vercel function
+    # frontend/api/send-email.js, which sends it with Gmail. Direct SMTP is used only without the relay.
+    email_relay_url: str = _s("EMAIL_RELAY_URL")
+    email_relay_secret: str = _s("EMAIL_RELAY_SECRET")
     smtp_host: str = _s("SMTP_HOST", "smtp.gmail.com")
     smtp_port: int = _i("SMTP_PORT", 587)
     smtp_user: str = _s("SMTP_USER")
@@ -95,8 +97,12 @@ class Settings:
         return bool(self.groq_api_key and self.groq_model)
 
     @property
+    def email_relay_enabled(self):
+        return bool(self.email_relay_url and self.email_relay_secret)
+
+    @property
     def email_enabled(self):
-        return bool(self.smtp_user and self.smtp_password)
+        return self.email_relay_enabled or bool(self.smtp_user and self.smtp_password)
 
     @property
     def sms_enabled(self):
@@ -121,10 +127,11 @@ class Settings:
             "owner_language": self.owner_language, "self_fix_allowed": sorted(self.self_fix_allowed),
             "work_hours": self.work_hours, "timezone": self.timezone,
             "sensor_source": self.sensor_source,
-            "database": "PostgreSQL" if self.database_url else "SQLite (local file)",
+            "database": "Neon PostgreSQL",
             "llm": f"Groq {self.groq_model}" if self.llm_enabled else "not configured",
             "parts_search": "internet (Tavily)" if self.tavily_api_key else "not configured",
-            "email": "SMTP" if self.email_enabled else "not configured",
+            "email": "Gmail through the Vercel email function" if self.email_relay_enabled
+            else "SMTP" if self.email_enabled else "not configured",
             "sms": self.sms_provider if self.sms_enabled else "not configured",
             "verify_seconds": self.verify_seconds,
             "technician_reply_timeout_min": self.technician_reply_timeout_min,
@@ -132,7 +139,8 @@ class Settings:
 
 
 settings = Settings()
-settings.data_dir.mkdir(parents=True, exist_ok=True)
+if not settings.database_url:
+    raise RuntimeError("DATABASE_URL is not set. Add the Neon PostgreSQL connection string to the environment.")
 
 
 def local_now():

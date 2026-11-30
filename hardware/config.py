@@ -35,7 +35,7 @@ def _b(key, default):
 class EdgeConfig:
     # ---- identity and cloud link
     device_id: str = _s("DEVICE_ID", "pi-ac-01")
-    cloud_url: str = _s("CLOUD_URL", "http://127.0.0.1:8000").rstrip("/")
+    cloud_url: str = _s("CLOUD_URL").rstrip("/")         # the backend on Render
     device_token: str = _s("EDGE_DEVICE_TOKEN")
     sync_batch: int = _i("SYNC_BATCH", 120)
     max_buffer: int = _i("MAX_BUFFER", 50_000)            # about 14 h of readings while offline

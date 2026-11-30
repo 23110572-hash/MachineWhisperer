@@ -1,12 +1,12 @@
-"""Storage: cases (the agents' case memory), outbox, trend points, worker notes and technicians.
-
-Uses Neon PostgreSQL when DATABASE_URL is set, otherwise a local SQLite file. All times are stored
-in UTC and returned as ISO strings with the offset, so the browser shows them in local time.
+"""Storage in Neon PostgreSQL: cases (the agents' case memory), outbox, trend points, worker notes and
+technicians. Tables are created on start-up if they do not exist. All times are stored in UTC and
+returned as ISO strings with the offset, so the browser shows them in local time.
 """
 import datetime as dt
 import threading
 
-from sqlalchemy import JSON, Column, DateTime, Float, Integer, String, Text, create_engine, delete, func, select
+from sqlalchemy import Column, DateTime, Float, Integer, String, Text, create_engine, delete, func, select
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session, declarative_base
 
 from .config import settings
@@ -14,9 +14,6 @@ from .config import settings
 
 def _engine():
     url = settings.database_url
-    if not url:
-        return create_engine(f"sqlite:///{settings.data_dir / 'machinewhisperer.db'}",
-                             connect_args={"check_same_thread": False})
     # Neon gives postgres:// or postgresql:// URLs; SQLAlchemy needs the psycopg (v3) driver name.
     for prefix in ("postgres://", "postgresql://"):
         if url.startswith(prefix):
@@ -43,10 +40,10 @@ class Case(Base):
     title = Column(String(200))
     level = Column(String(16))          # WARNING or ACTION
     status = Column(String(40), index=True)
-    opened_at = Column(DateTime(timezone=True), default=now)
+    opened_at = Column(DateTime(timezone=True), default=now, index=True)
     updated_at = Column(DateTime(timezone=True), default=now)
     closed_at = Column(DateTime(timezone=True), nullable=True)
-    data = Column(JSON, default=dict)  # snapshot of the LangGraph state for the dashboard
+    data = Column(JSONB, default=dict)  # snapshot of the LangGraph state for the dashboard
 
 
 class Outbox(Base):
@@ -57,7 +54,7 @@ class Outbox(Base):
     recipient = Column(String(300))
     subject = Column(String(300))
     body = Column(Text)
-    status = Column(String(16), default="queued")   # queued, sent, failed, logged
+    status = Column(String(16), default="queued", index=True)   # queued, sent, failed, logged
     attempts = Column(Integer, default=0)
     error = Column(String(300), default="")
     created_at = Column(DateTime(timezone=True), default=now)
@@ -94,7 +91,7 @@ class Technician(Base):
     name = Column(String(120))
     phone = Column(String(40), default="")
     email = Column(String(200), default="")
-    skills = Column(JSON, default=list)
+    skills = Column(JSONB, default=list)
     created_at = Column(DateTime(timezone=True), default=now)
 
 
@@ -102,7 +99,7 @@ Base.metadata.create_all(engine)
 
 
 def _iso(v):
-    if v.tzinfo is None:            # SQLite drops the offset; values were written in UTC
+    if v.tzinfo is None:
         v = v.replace(tzinfo=dt.timezone.utc)
     return v.isoformat(timespec="seconds")
 

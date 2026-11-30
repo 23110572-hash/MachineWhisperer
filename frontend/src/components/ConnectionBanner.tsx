@@ -14,6 +14,9 @@ export default function ConnectionBanner() {
   }, [connected])
 
   if (connected) return null
+  if (!API_BASE) {
+    return <div className="conn-banner">VITE_API_URL is not set. Add the backend address in Vercel and redeploy.</div>
+  }
   return (
     <div className="conn-banner">
       {everConnected

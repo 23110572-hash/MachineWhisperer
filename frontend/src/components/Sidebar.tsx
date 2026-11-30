@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Activity, Bot, ClipboardList, Cpu, LayoutDashboard, Mail, Settings } from 'lucide-react'
+import { Bot, ClipboardList, Cpu, LayoutDashboard, Mail, Settings } from 'lucide-react'
 import { LEVEL_STYLE } from '../api'
 import { useLive } from '../live'
 
@@ -24,14 +24,11 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="brand">
-        <Activity size={26} strokeWidth={2.5} />
-        <div>
-          <div className="brand-name">MachineWhisperer</div>
-          <div className="brand-sub">{config?.machine_name || 'Industrial Air Compressor'}</div>
-          <div className="brand-sub">Machine {config?.machine_id || 'AC-01'}</div>
-        </div>
-      </div>
+      <NavLink to="/simulation" className="brand" title="MachineWhisperer">
+        <div className="brand-logo"><img src="/logo.png" alt="MachineWhisperer" /></div>
+        <div className="brand-tag">Edge AI predictive maintenance</div>
+        <div className="brand-sub">{config?.machine_name || 'Industrial Air Compressor'} · {config?.machine_id || 'AC-01'}</div>
+      </NavLink>
 
       <nav className="nav">
         {items.map(({ to, label, icon: Icon, badge, alert }) => (

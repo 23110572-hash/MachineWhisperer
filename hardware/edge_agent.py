@@ -58,15 +58,15 @@ def sense_loop(reader, outputs, buffer):
 
 
 def sync_loop(reader, buffer):
-    if not cfg.device_token:
-        log.warning("EDGE_DEVICE_TOKEN is empty: running offline, readings stay in the local buffer")
+    if not cfg.device_token or not cfg.cloud_url:
+        log.warning("CLOUD_URL or EDGE_DEVICE_TOKEN is empty: running offline, readings stay in the local buffer")
     headers = {"Authorization": f"Bearer {cfg.device_token}"}
     url = f"{cfg.cloud_url}/api/edge/ingest"
     backoff, online = 1.0, None
     with httpx.Client(timeout=10.0) as client:
         while not stop.is_set():
             ids, packets = buffer.oldest(cfg.sync_batch)
-            if not packets or not cfg.device_token:
+            if not packets or not cfg.device_token or not cfg.cloud_url:
                 stop.wait(1.0)
                 continue
             try:
