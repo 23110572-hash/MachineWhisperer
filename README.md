@@ -4,7 +4,8 @@
 
 ![MachineWhisperer in action](docs/demo.gif)
 
-*A 10 second look at MachineWhisperer working: the live digital twin, detection and the maintenance agents.*
+*A 10 second look at MachineWhisperer working: the live digital twin, detection and the maintenance agents.
+[Watch the video in full quality](docs/demo.mp4).*
 
 MachineWhisperer turns an existing industrial air compressor into a smart machine. A clip-on sensor kit and a
 Raspberry Pi read the machine every second. A trained LSTM model and ISO engineering limits run on the Pi itself,
