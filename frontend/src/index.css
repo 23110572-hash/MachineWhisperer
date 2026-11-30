@@ -326,3 +326,48 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .page { padding: 16px; }
   .charts-grid, .kpi-strip, .metric-grid, .two-col { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------------ Simulation and Dashboard fit on one screen */
+.page-area { display: flex; flex-direction: column; }
+.page-area > .page { flex: 0 0 auto; }
+
+@media (min-width: 1101px) and (min-height: 640px) {
+  .page-area > .fit-page { flex: 1 1 0; min-height: 0; overflow: hidden; padding-top: 14px; padding-bottom: 14px; gap: 10px; }
+  .fit-page .page-title { font-size: 24px; }
+  .fit-page .page-sub { font-size: 13px; }
+
+  /* simulation */
+  .sim-page .sim-grid { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; gap: 12px; }
+  .sim-page .sim-controls { overflow-y: auto; padding: 12px 16px; }
+  .sim-page .sim-controls .sec + .sec { margin-top: 12px; }
+  .sim-page .ctrl { margin-bottom: 8px; }
+  .sim-page .ctrl-top { font-size: 13.5px; margin-bottom: 2px; }
+  .sim-page .toggle { margin-bottom: 8px; font-size: 13.5px; }
+  .sim-page .btn.ctl { padding: 8px 4px; }
+  .sim-page .sim-main { min-height: 0; gap: 12px; }
+  .sim-page .schematic { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 14px; }
+  .sim-page .machine-drawing { flex: 1; min-height: 0; }
+  .sim-page .machine-drawing svg { width: 100%; height: 100%; }
+  .sim-page .sim-main > .card:last-child { padding: 10px 14px; }
+  .sim-page .sim-main > .card:last-child h4 { margin-bottom: 6px; }
+  .sim-page .metric-grid { gap: 8px; }
+  .sim-page .metric { padding: 7px 11px; }
+  .sim-page .metric-l { font-size: 12.5px; }
+  .sim-page .metric-v { font-size: clamp(18px, 1.5vw, 24px); margin-top: 1px; }
+  .sim-page .metric-s { font-size: 11px; margin-top: 0; }
+
+  /* dashboard */
+  .dash-page .status-card { padding: 10px 18px; }
+  .dash-page .status-title { font-size: 21px; }
+  .dash-page .status-sub { font-size: 13px; }
+  .dash-page .rul-box { padding: 8px 16px; }
+  .dash-page .rul-value { font-size: 22px; }
+  .dash-page .kpi { padding: 7px 10px; }
+  .dash-page .kpi b { font-size: 15px; }
+  .dash-page .charts-grid { flex: 1; min-height: 0; gap: 10px; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .dash-page .chart-card { height: auto; min-height: 0; padding: 10px 14px; }
+  .dash-page .chart-head { margin-bottom: 2px; }
+}
+@media (min-width: 1101px) and (max-width: 1350px) and (min-height: 640px) {
+  .dash-page .charts-grid { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+}

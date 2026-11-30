@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
-import { AlertCircle, CheckCircle2, ChevronRight, Cpu } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Cpu } from 'lucide-react'
 import ChartCard from '../components/ChartCard'
 import PageHeader from '../components/PageHeader'
-import { LEVEL_STYLE, STATUS_TEXT, fx, isNum } from '../api'
+import { LEVEL_STYLE, fx, isNum } from '../api'
 import { useLive } from '../live'
 
 const healthColor = (h: number | null | undefined) =>
   h === null || h === undefined ? '#C8956C' : h > 70 ? '#2D6A4F' : h > 40 ? '#B48400' : '#C0392B'
 
 export default function DashboardPage() {
-  const { pkt, series, cases } = useLive()
+  const { pkt, series } = useLive()
   const r = pkt?.reading
   const det = pkt?.detection
   const rul = pkt?.rul
@@ -19,7 +19,6 @@ export default function DashboardPage() {
   const findings: any[] = det?.findings || []
   const has = (...rules: string[]) => findings.some(f => rules.includes(f.rule))
   const health = rul?.health_pct
-  const openCases = cases.filter(c => c.status !== 'closed')
 
   const subtitle = !pkt?.sensors_online ? 'Cannot reach the compressor sensors. Detection resumes when the link is back.'
     : findings.length ? findings.slice(0, 3).map(f => `${f.title} ${f.value}${f.unit ? ' ' + f.unit : ''}`).join(' · ')
@@ -41,7 +40,7 @@ export default function DashboardPage() {
   const shown = (v: any) => (isNum(v) ? v : undefined)
 
   return (
-    <div className="page">
+    <div className="page fit-page dash-page">
       <PageHeader title="Dashboard" subtitle="Machine health, remaining useful life and live sensor trends"
         right={<Link to="/simulation" className="btn"><Cpu size={15} /> Open the digital twin</Link>} />
 
@@ -101,29 +100,6 @@ export default function DashboardPage() {
           value={health ?? undefined} alarm={has('model_health')} />
       </section>
 
-      <section className="card">
-        <div className="card-head">
-          <h4>Open maintenance cases</h4>
-          <Link to="/cases" className="link">All cases <ChevronRight size={14} /></Link>
-        </div>
-        {openCases.length === 0 ? (
-          <div className="empty">No open problem. When a reading leaves its normal range, the agents open a case here.</div>
-        ) : (
-          <div className="case-list">
-            {openCases.map(c => {
-              const lvl = LEVEL_STYLE[c.level] || LEVEL_STYLE.NORMAL
-              return (
-                <Link key={c.id} to={`/cases/${c.id}`} className="case-bar open" style={{ borderLeftColor: lvl.fg }}>
-                  <span className="case-level" style={{ background: lvl.bg, color: lvl.fg }}>{c.level}</span>
-                  <span className="case-title">{c.title || 'Diagnosing'}</span>
-                  <span className={`case-status ${c.status === 'waiting for owner' ? 'attention' : ''}`}>{STATUS_TEXT[c.status] || c.status}</span>
-                  <ChevronRight size={16} color="#C8956C" />
-                </Link>
-              )
-            })}
-          </div>
-        )}
-      </section>
     </div>
   )
 }

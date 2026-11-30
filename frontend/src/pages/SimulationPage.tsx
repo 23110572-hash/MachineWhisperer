@@ -230,10 +230,10 @@ export default function SimulationPage() {
   ] : []
 
   return (
-    <div className="page sim-page">
+    <div className="page fit-page sim-page">
       <PageHeader title="Simulation"
         subtitle={edge ? 'Digital twin mirroring the real compressor from the Raspberry Pi sensors'
-          : 'Digital twin of a 37 kW oil-injected screw air compressor. Every reading comes from its physics model.'}
+          : 'Digital Twin of Industrial Air Compressor'}
         right={<Link to="/dashboard" className="level-pill" style={{ background: ls.bg, color: ls.fg }}>{ls.label}</Link>} />
 
       {d?.mode === 'TRIPPED' && (

@@ -4,13 +4,12 @@ import { LEVEL_STYLE, STATUS_TEXT, fx } from '../api'
 import { useLive } from '../live'
 
 export default function AssistantPage() {
-  const { pkt, cases, config } = useLive()
+  const { pkt, cases } = useLive()
   const r = pkt?.reading
   const level = pkt?.detection?.level || 'NORMAL'
   const ls = LEVEL_STYLE[level] || LEVEL_STYLE.NORMAL
   const rul = pkt?.rul
   const open = cases.filter(c => c.status !== 'closed')
-  const llm = pkt?.llm
 
   return (
     <div className="page assistant-page">
@@ -29,12 +28,6 @@ export default function AssistantPage() {
             {open.slice(0, 3).map(c => (
               <div key={c.id} className="fact small"><span>{c.id}</span><b>{c.title} · {STATUS_TEXT[c.status] || c.status}</b></div>
             ))}
-          </div>
-          <div className="card">
-            <h4>Language model</h4>
-            <p className="help">{config?.llm || 'not configured'}{llm ? ` · ${llm.online ? 'online' : 'offline'}` : ''}</p>
-            {llm?.last_error && !llm.online && <p className="help warn">{llm.last_error}</p>}
-            <p className="help">Approvals are never taken from chat. A misheard voice command cannot stop the machine or spend money.</p>
           </div>
         </aside>
       </div>
